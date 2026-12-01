@@ -65,6 +65,21 @@ vim.lsp.config.rust_analyzer = {
   },
 }
 
+-- Clangd
+vim.lsp.config.clangd = {
+  capabilities = capabilities,
+  cmd = {
+    'clangd',
+    '--background-index',
+    '--clang-tidy',
+    '--header-insertion=iwyu',
+    '--completion-style=detailed',
+    '--fallback-style=llvm',
+  },
+  filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
+  root_markers = { '.git', 'compile_commands.json', 'compile_flags.txt', '.clangd', 'CMakeLists.txt' },
+}
+
 -- BasedPyright (enhanced pyright with semantic highlighting)
 vim.lsp.config.basedpyright = {
   capabilities = capabilities,
@@ -105,7 +120,7 @@ vim.lsp.config.bashls = {
 }
 
 -- Enable the servers
-vim.lsp.enable({ 'lua_ls', 'rust_analyzer', 'basedpyright', 'gopls', 'qmlls', 'nixd', 'bashls' })
+vim.lsp.enable({ 'lua_ls', 'rust_analyzer', 'basedpyright', 'gopls', 'qmlls', 'nixd', 'bashls', 'clangd' })
 
 vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)

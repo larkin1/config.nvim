@@ -6,7 +6,7 @@ function M.run_current_file()
 
   if ft == "go" then
     vim.cmd("w")
-    vim.cmd( "!go run %")
+    vim.cmd("!go run %")
   elseif ft == "rust" then
     vim.cmd("w")
     vim.cmd("!cargo run")
@@ -22,6 +22,11 @@ function M.run_current_file()
   elseif ft == "qml" then
     vim.cmd("w")
     vim.cmd("!pkill quickshell; quickshell -d")
+  elseif ft == "c" or ft == "cpp" then
+    vim.cmd("w")
+    local cc = ft == "c" and "gcc" or "g++"
+    local bin = vim.fn.tempname()
+    vim.cmd("!" .. cc .. " -Wall -Wextra -g % -o " .. bin .. " && " .. bin)
   end
 end
 
